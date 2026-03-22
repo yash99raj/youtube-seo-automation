@@ -1,0 +1,49 @@
+{
+  "name": "YouTube SEO Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "cronExpression", "expression": "0 9 * * 1" }]
+        }
+      },
+      "name": "Every Monday 9am",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [240, 300],
+      "notes": "Triggers the full pipeline every Monday at 9am automatically"
+    },
+    {
+      "parameters": {
+        "command": "cd C:\\Users\\yashr\\yt-seo-automation && python run_pipeline.py"
+      },
+      "name": "Run Python Pipeline",
+      "type": "n8n-nodes-base.executeCommand",
+      "position": [460, 300],
+      "notes": "Runs all 3 steps: fetch YouTube data → analyse → Gemini report"
+    },
+    {
+      "parameters": {
+        "filePath": "C:\\Users\\yashr\\yt-seo-automation\\output\\seo_report.md"
+      },
+      "name": "Read Report",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "position": [680, 300],
+      "notes": "Reads the generated markdown report"
+    },
+    {
+      "parameters": {
+        "content": "={{ $json.data }}",
+        "options": {}
+      },
+      "name": "Show Report",
+      "type": "n8n-nodes-base.noOp",
+      "position": [900, 300],
+      "notes": "Report is available here — connect to Email or Slack node to auto-send"
+    }
+  ],
+  "connections": {
+    "Every Monday 9am":    { "main": [[{ "node": "Run Python Pipeline", "type": "main", "index": 0 }]] },
+    "Run Python Pipeline": { "main": [[{ "node": "Read Report",         "type": "main", "index": 0 }]] },
+    "Read Report":         { "main": [[{ "node": "Show Report",         "type": "main", "index": 0 }]] }
+  }
+}

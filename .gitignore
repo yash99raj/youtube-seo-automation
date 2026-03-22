@@ -1,0 +1,22 @@
+# API Keys — 
+server.py
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Output files — large hain
+output/seo_data.json
+output/seo_charts.png
+
+# Credentials
+credentials.json
+.env
+
+# VS Code
+.vscode/
+
+# Windows
+Thumbs.db
+desktop.ini

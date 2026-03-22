@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>YouTube SEO Dashboard — Live Data</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg:#0a0a0f; --bg2:#111118; --bg3:#1a1a24; --card:#13131c;
+    --border:#2a2a3a; --accent:#ff3c3c; --accent2:#ff8c42;
+    --accent3:#4ade80; --accent4:#60a5fa; --text:#f0f0f8;
+    --muted:#6b6b85; --gold:#fbbf24;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; }
+  body::before {
+    content:''; position:fixed; inset:0;
+    background-image: linear-gradient(rgba(255,60,60,0.03) 1px,transparent 1px),
+                      linear-gradient(90deg,rgba(255,60,60,0.03) 1px,transparent 1px);
+    background-size:40px 40px; pointer-events:none; z-index:0;
+  }
+  .container { max-width:1200px; margin:0 auto; padding:0 24px; position:relative; z-index:1; }
+  header { padding:40px 0 32px; border-bottom:1px solid var(--border); margin-bottom:32px; }
+  .header-inner { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+  .logo { display:flex; align-items:center; gap:14px; }
+  .logo-icon { width:48px; height:48px; background:var(--accent); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; box-shadow:0 0 30px rgba(255,60,60,0.4); }
+  h1 { font-family:'Syne',sans-serif; font-size:26px; font-weight:800; }
+  h1 span { color:var(--accent); }
+  .subtitle { color:var(--muted); font-size:12px; margin-top:3px; font-family:'DM Mono',monospace; }
+  .live-badge { background:rgba(74,222,128,0.12); border:1px solid rgba(74,222,128,0.3); color:var(--accent3); padding:6px 14px; border-radius:20px; font-size:12px; font-family:'DM Mono',monospace; }
+  .tabs { display:flex; gap:4px; margin-bottom:28px; background:var(--card); padding:5px; border-radius:12px; border:1px solid var(--border); width:fit-content; }
+  .tab { padding:8px 18px; border-radius:8px; border:none; background:transparent; color:var(--muted); font-family:'DM Sans',sans-serif; font-size:13px; cursor:pointer; transition:all 0.2s; }
+  .tab.active { background:var(--accent); color:white; }
+  .tab:hover:not(.active) { color:var(--text); background:var(--bg3); }
+  .section { display:none; }
+  .section.active { display:block; }
+  .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; margin-bottom:28px; }
+  .stat-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; transition:transform 0.2s; }
+  .stat-card:hover { transform:translateY(-2px); }
+  .stat-label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; font-family:'DM Mono',monospace; }
+  .stat-value { font-family:'Syne',sans-serif; font-size:30px; font-weight:800; margin:8px 0 4px; }
+  .stat-sub { font-size:11px; color:var(--muted); }
+  .chart-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:28px; }
+  .chart-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; }
+  .chart-card.full { grid-column:1/-1; }
+  .chart-title { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; margin-bottom:4px; }
+  .chart-desc { font-size:11px; color:var(--muted); margin-bottom:16px; }
+  .chart-wrap { position:relative; height:280px; }
+  .chart-wrap.tall { height:360px; }
+  .table-card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; margin-bottom:24px; }
+  .table-header { padding:18px 22px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+  .table-header h3 { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; }
+  .table-header span { font-size:11px; color:var(--muted); font-family:'DM Mono',monospace; }
+  table { width:100%; border-collapse:collapse; }
+  thead th { padding:11px 18px; text-align:left; font-size:10px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); font-family:'DM Mono',monospace; border-bottom:1px solid var(--border); background:var(--bg2); }
+  tbody tr { border-bottom:1px solid rgba(42,42,58,0.5); transition:background 0.15s; }
+  tbody tr:hover { background:var(--bg3); }
+  tbody tr:last-child { border-bottom:none; }
+  tbody td { padding:13px 18px; font-size:13px; }
+  .rank { font-family:'DM Mono',monospace; color:var(--muted); font-size:11px; }
+  .video-title { font-weight:500; max-width:320px; }
+  .video-title small { display:block; color:var(--muted); font-size:10px; margin-top:2px; font-family:'DM Mono',monospace; }
+  .num { font-family:'DM Mono',monospace; }
+  .pill { display:inline-block; padding:2px 10px; border-radius:20px; font-size:11px; font-family:'DM Mono',monospace; }
+  .pill.green { background:rgba(74,222,128,0.12); color:var(--accent3); border:1px solid rgba(74,222,128,0.2); }
+  .pill.red { background:rgba(255,60,60,0.12); color:var(--accent); border:1px solid rgba(255,60,60,0.2); }
+  .report-body { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:36px; line-height:1.8; }
+  .report-body h1 { font-family:'Syne',sans-serif; font-size:24px; font-weight:800; margin-bottom:6px; }
+  .report-body h2 { font-family:'Syne',sans-serif; font-size:17px; font-weight:700; margin:28px 0 10px; color:var(--accent); border-left:3px solid var(--accent); padding-left:10px; }
+  .report-body p { color:#c0c0d0; margin-bottom:12px; font-size:14px; }
+  .report-body ul { padding-left:20px; margin-bottom:12px; }
+  .report-body li { color:#c0c0d0; margin-bottom:6px; font-size:14px; }
+  .report-body strong { color:var(--text); }
+  .report-body table { margin:14px 0; font-size:12px; }
+  .report-body thead th { background:var(--bg3); }
+  .report-body tbody td { color:#c0c0d0; }
+  .report-meta { font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+  .report-body br { display:none; }
+  @media(max-width:768px) { .chart-grid { grid-template-columns:1fr; } .stats-grid { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">📊</div>
+        <div>
+          <h1>YouTube SEO <span>Dashboard</span></h1>
+          <div class="subtitle">Live data · YouTube API v3 + Groq AI · Auto-updated · March 23, 2026 — 03:32</div>
+        </div>
+      </div>
+      <div class="live-badge">LIVE DATA · 50 Videos Analysed</div>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('overview',this)">Overview</button>
+    <button class="tab" onclick="showTab('charts',this)">Charts</button>
+    <button class="tab" onclick="showTab('gems',this)">Hidden Gems</button>
+    <button class="tab" onclick="showTab('report',this)">AI Report</button>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="section active" id="tab-overview">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Views</div>
+        <div class="stat-value" style="color:var(--accent)">13.1B</div>
+        <div class="stat-sub">13,139,710,684 total</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Videos Analysed</div>
+        <div class="stat-value" style="color:var(--accent4)">50</div>
+        <div class="stat-sub">from YouTube API</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Avg Views/Video</div>
+        <div class="stat-value" style="color:var(--accent3)">263M</div>
+        <div class="stat-sub">262,794,213 average</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Avg Engagement</div>
+        <div class="stat-value" style="color:var(--gold)">2.37%</div>
+        <div class="stat-sub">likes + comments / views</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Hidden Gems</div>
+        <div class="stat-value" style="color:var(--accent2)">5</div>
+        <div class="stat-sub">above avg engagement</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Underperforming</div>
+        <div class="stat-value" style="color:var(--accent)">5</div>
+        <div class="stat-sub">below avg engagement</div>
+      </div>
+    </div>
+    <div class="table-card">
+      <div class="table-header">
+        <h3>Top 10 Videos by Views</h3>
+        <span>REAL YOUTUBE DATA</span>
+      </div>
+      <table>
+        <thead><tr><th>#</th><th>Title</th><th>Views</th><th>Engagement</th><th>Status</th></tr></thead>
+        <tbody>
+        <tr>
+            <td class="rank">1</td>
+            <td class="video-title">The World's Fastest Cleaners<small>2024-04-25</small></td>
+            <td class="num">719.2M</td>
+            <td class="num">3.69%</td>
+            <td><span class="pill green">Strong</span></td>
+        </tr>
+        <tr>
+            <td class="rank">2</td>
+            <td class="video-title">I Tipped A Pizza Delivery Driver A Car<small>2023-10-12</small></td>
+            <td class="num">691.3M</td>
+            <td class="num">3.88%</td>
+            <td><span class="pill green">Strong</span></td>
+        </tr>
+        <tr>
+            <td class="rank">3</td>
+            <td class="video-title">Spot The Fake Animal For $10,000<small>2024-07-19</small></td>
+            <td class="num">637.8M</td>
+            <td class="num">2.71%</td>
+            <td><span class="pill green">Strong</span></td>
+        </tr>
+        <tr>
+            <td class="rank">4</td>
+            <td class="video-title">Reach the Money, Win $10,000<small>2025-02-14</small></td>
+            <td class="num">513.8M</td>
+            <td class="num">1.53%</td>
+            <td><span class="pill red">Weak</span></td>
+        </tr>
+        <tr>
+            <td class="rank">5</td>
+            <td class="video-title">$10,000 Every Day You Survive In A Grocery Store<small>2023-12-02</small></td>
+            <td class="num">508.2M</td>
+            <td class="num">1.49%</td>
+            <td><span class="pill red">Weak</span></td>
+        </tr>
+        <tr>
+            <td class="rank">6</td>
+            <td class="video-title">Do Pawnshops Scam You?<small>2023-06-03</small></td>
+            <td class="num">449.8M</td>
+            <td class="num">3.72%</td>
+            <td><span class="pill green">Strong</span></td>
+        </tr>
+        <tr>
+            <td class="rank">7</td>
+            <td class="video-title">$1 vs $1,000,000 Hotel Room!<small>2022-10-22</small></td>
+            <td class="num">427.6M</td>
+            <td class="num">1.78%</td>
+            <td><span class="pill red">Weak</span></td>
+        </tr>
+        <tr>
+            <td class="rank">8</td>
+            <td class="video-title">7 Days Stranded At Sea<small>2023-08-05</small></td>
+            <td class="num">418.8M</td>
+            <td class="num">2.02%</td>
+            <td><span class="pill red">Weak</span></td>
+        </tr>
+        <tr>
+            <td class="rank">9</td>
+            <td class="video-title">$1 vs $100,000,000 House!<small>2023-10-14</small></td>
+            <td class="num">414.7M</td>
+            <td class="num">1.59%</td>
+            <td><span class="pill red">Weak</span></td>
+        </tr>
+        <tr>
+            <td class="rank">10</td>
+            <td class="video-title">I Built Willy Wonka's Chocolate Factory!<small>2022-06-04</small></td>
+            <td class="num">372.7M</td>
+            <td class="num">1.9%</td>
+            <td><span class="pill red">Weak</span></td>
+        </tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CHARTS -->
+  <div class="section" id="tab-charts">
+    <div class="chart-grid">
+      <div class="chart-card full">
+        <div class="chart-title">Top 10 Videos by Views</div>
+        <div class="chart-desc">Green = above channel average engagement | Red = below average</div>
+        <div class="chart-wrap tall"><canvas id="viewsChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Engagement Rate</div>
+        <div class="chart-desc">Dashed line = channel average (2.37%)</div>
+        <div class="chart-wrap"><canvas id="engChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Views vs Engagement Scatter</div>
+        <div class="chart-desc">Each dot = one video. Hover for details.</div>
+        <div class="chart-wrap"><canvas id="scatterChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GEMS -->
+  <div class="section" id="tab-gems">
+    <div class="table-card">
+      <div class="table-header">
+        <h3>Hidden Gems — High Engagement, Lower Views</h3>
+        <span>OPPORTUNITY KEYWORDS</span>
+      </div>
+      <table>
+        <thead><tr><th>#</th><th>Title</th><th>Views</th><th>Engagement</th><th>vs Avg</th></tr></thead>
+        <tbody>
+        <tr>
+            <td class="rank">1</td>
+            <td class="video-title">The World's Fastest Cleaners<small>2024-04-25</small></td>
+            <td class="num">719.2M</td>
+            <td class="num" style="color:#4ade80">3.69%</td>
+            <td><span class="pill green">+1.32%</span></td>
+        </tr>
+        <tr>
+            <td class="rank">2</td>
+            <td class="video-title">I Tipped A Pizza Delivery Driver A Car<small>2023-10-12</small></td>
+            <td class="num">691.3M</td>
+            <td class="num" style="color:#4ade80">3.88%</td>
+            <td><span class="pill green">+1.51%</span></td>
+        </tr>
+        <tr>
+            <td class="rank">3</td>
+            <td class="video-title">Spot The Fake Animal For $10,000<small>2024-07-19</small></td>
+            <td class="num">637.8M</td>
+            <td class="num" style="color:#4ade80">2.71%</td>
+            <td><span class="pill green">+0.34%</span></td>
+        </tr>
+        <tr>
+            <td class="rank">4</td>
+            <td class="video-title">Do Pawnshops Scam You?<small>2023-06-03</small></td>
+            <td class="num">449.8M</td>
+            <td class="num" style="color:#4ade80">3.72%</td>
+            <td><span class="pill green">+1.35%</span></td>
+        </tr>
+        <tr>
+            <td class="rank">5</td>
+            <td class="video-title">$100,000,000 Bathroom<small>2023-10-17</small></td>
+            <td class="num">368.6M</td>
+            <td class="num" style="color:#4ade80">3.46%</td>
+            <td><span class="pill green">+1.09%</span></td>
+        </tr></tbody>
+      </table>
+    </div>
+    <div class="table-card">
+      <div class="table-header">
+        <h3>Underperforming — High Views, Low Engagement</h3>
+        <span>TITLE / CONTENT MISMATCH</span>
+      </div>
+      <table>
+        <thead><tr><th>#</th><th>Title</th><th>Views</th><th>Engagement</th><th>vs Avg</th></tr></thead>
+        <tbody>
+        <tr>
+            <td class="rank">1</td>
+            <td class="video-title">Reach the Money, Win $10,000<small>2025-02-14</small></td>
+            <td class="num">513.8M</td>
+            <td class="num" style="color:#ff3c3c">1.53%</td>
+            <td><span class="pill red">-0.84%</span></td>
+        </tr>
+        <tr>
+            <td class="rank">2</td>
+            <td class="video-title">$10,000 Every Day You Survive In A Grocery Store<small>2023-12-02</small></td>
+            <td class="num">508.2M</td>
+            <td class="num" style="color:#ff3c3c">1.49%</td>
+            <td><span class="pill red">-0.88%</span></td>
+        </tr>
+        <tr>
+            <td class="rank">3</td>
+            <td class="video-title">$1 vs $1,000,000 Hotel Room!<small>2022-10-22</small></td>
+            <td class="num">427.6M</td>
+            <td class="num" style="color:#ff3c3c">1.78%</td>
+            <td><span class="pill red">-0.59%</span></td>
+        </tr>
+        <tr>
+            <td class="rank">4</td>
+            <td class="video-title">7 Days Stranded At Sea<small>2023-08-05</small></td>
+            <td class="num">418.8M</td>
+            <td class="num" style="color:#ff3c3c">2.02%</td>
+            <td><span class="pill red">-0.35%</span></td>
+        </tr>
+        <tr>
+            <td class="rank">5</td>
+            <td class="video-title">$1 vs $100,000,000 House!<small>2023-10-14</small></td>
+            <td class="num">414.7M</td>
+            <td class="num" style="color:#ff3c3c">1.59%</td>
+            <td><span class="pill red">-0.78%</span></td>
+        </tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- REPORT -->
+  <div class="section" id="tab-report">
+    <div class="report-body"><h1>YouTube SEO Report — MrBeast</h1>
+<div class='report-meta'>Generated: March 23, 2026</div>
+<p><strong>Videos analysed:</strong> 50</p>
+<br>
+<h2>Executive Summary</h2>
+<p>The YouTube channel "MrBeast" has a massive following with 472 million subscribers and over 13 billion views. The average click-through rate (CTR) is 2.37%, with an average ranking position of 25.5. The channel has published 955 videos, with the last 50 videos analyzed for this report. The data shows opportunities for improvement in video title optimization, engagement, and ranking.</p>
+<br>
+<h2>Key Findings</h2>
+<p>The top-performing videos in terms of impressions are not necessarily the ones with the highest engagement rates. For example, "Survive 30 Days Trapped In The Sky, Win $250,000" has 164,977,733 impressions but a relatively low CTR of 1.74%. On the other hand, "I Hid $1,000,000 In This Vault" has a much higher CTR of 4.82% with 19,096,073 impressions. This suggests that optimizing video titles for relevance and user intent can significantly improve engagement.</p>
+<br>
+<h2>Content Opportunities (Hidden Gems)</h2>
+<p>The following videos have high engagement rates and relatively low ranking positions, making them "hidden gems" that can be further optimized:</p>
+<ul>
+<li>"I Hid $1,000,000 In This Vault" (CTR: 4.82%, ranking position: 50)</li>
+<li>"I Built 10 Schools Around The World" (CTR: 4.17%, ranking position: 46)</li>
+<li>"MrBeast Lab Disaster!" (CTR: 3.83%, ranking position: 49)</li>
+<li>"Trapped On An Island Until I Build A Boat" (CTR: 3.42%, ranking position: 47)</li>
+<li>"5 Strangers Split $100,000" (CTR: 3.24%, ranking position: 48)</li>
+</ul>
+<br>
+<p>These videos can be further optimized by refining their titles, descriptions, and tags to improve their ranking positions and increase their visibility.</p>
+<br>
+<h2>Underperforming Content</h2>
+<p>Some videos have low engagement rates despite high impressions. For example:</p>
+<ul>
+<li>"Pop The Balloons, Win $10,000" (CTR: 1.79%, impressions: 58,977,599)</li>
+<li>"Every Step You Take, Win $1,000" (CTR: 1.57%, impressions: 82,682,058)</li>
+<li>"100 Pilots Fight For A Private Jet" (CTR: 1.42%, impressions: 136,939,241)</li>
+</ul>
+<br>
+<p>These videos may benefit from revising their titles, descriptions, and tags to better match user intent and improve engagement.</p>
+<br>
+<h2>Top 3 SEO Recommendations</h2>
+<p>1. <strong>Optimize video titles for relevance and user intent</strong>: Refine video titles to better match what users are searching for, and include relevant keywords to improve ranking positions.</p>
+<p>2. <strong>Improve video descriptions and tags</strong>: Ensure that video descriptions and tags are accurate, concise, and include relevant keywords to help users find the content they're looking for.</p>
+<p>3. <strong>Experiment with different thumbnails and titles</strong>: Test different thumbnails and titles to improve click-through rates and engagement.</p>
+<br>
+<h2>Performance Summary Table (top 10 videos)</h2>
+<p>Unfortunately, the top 10 videos by views are not provided in the data. However, the following table summarizes the performance of the recent videos:</p>
+<table>
+<tr><th>Video Title</th><th>Impressions</th><th>CTR</th><th>Ranking Position</th></tr>
+<tbody>
+<tr><th>Survive 30 Days Trapped In The Sky, Win $250,000</th><th>164,977,733</th><th>1.74%</th><th>37</th></tr>
+<tr><th>100 Pilots Fight For A Private Jet</th><th>136,939,241</th><th>1.42%</th><th>41</th></tr>
+<tr><th>Every Step You Take, Win $1,000</th><th>82,682,058</th><th>1.57%</th><th>44</th></tr>
+<tr><th>Pop The Balloons, Win $10,000</th><th>58,977,599</th><th>1.79%</th><th>45</th></tr>
+<tr><th>I Built 10 Schools Around The World</th><th>54,105,338</th><th>4.17%</th><th>46</th></tr>
+<tr><th>Trapped On An Island Until I Build A Boat</th><th>42,711,014</th><th>3.42%</th><th>47</th></tr>
+<tr><th>5 Strangers Split $100,000</th><th>39,768,509</th><th>3.24%</th><th>48</th></tr>
+<tr><th>MrBeast Lab Disaster!</th><th>35,050,969</th><th>3.83%</th><th>49</th></tr>
+<tr><th>I Hid $1,000,000 In This Vault</th><th>19,096,073</th><th>4.82%</th><th>50</th></tr>
+<tr><th>Call Your Ex, Win $10,000</th><th>11,112,562</th><th>2.57%</th><th>42</th></tr></div>
+  </div>
+</div>
+
+<script>
+const AVG = 2.37;
+const titles  = ["The World's Fastest Cleaners", "I Tipped A Pizza Delivery Driver A Car", "Spot The Fake Animal For $10,000", "Reach the Money, Win $10,000", "$10,000 Every Day You Survive In A Groce...", "Do Pawnshops Scam You?", "$1 vs $1,000,000 Hotel Room!", "7 Days Stranded At Sea", "$1 vs $100,000,000 House!", "I Built Willy Wonka's Chocolate Factory!"];
+const views   = [719.2, 691.3, 637.8, 513.8, 508.2, 449.8, 427.6, 418.8, 414.7, 372.7];
+const engs    = [3.69, 3.88, 2.71, 1.53, 1.49, 3.72, 1.78, 2.02, 1.59, 1.9];
+const colors  = ["#4ade80", "#4ade80", "#4ade80", "#ff3c3c", "#ff3c3c", "#4ade80", "#ff3c3c", "#ff3c3c", "#ff3c3c", "#ff3c3c"];
+const scatter = [{"x": 719.2, "y": 3.69, "title": "The World's Fastest Cleaners", "color": "#4ade80"}, {"x": 691.3, "y": 3.88, "title": "I Tipped A Pizza Delivery Driver A Car", "color": "#4ade80"}, {"x": 637.8, "y": 2.71, "title": "Spot The Fake Animal For $10,000", "color": "#4ade80"}, {"x": 513.8, "y": 1.53, "title": "Reach the Money, Win $10,000", "color": "#ff3c3c"}, {"x": 508.2, "y": 1.49, "title": "$10,000 Every Day You Survive In A Groce", "color": "#ff3c3c"}, {"x": 449.8, "y": 3.72, "title": "Do Pawnshops Scam You?", "color": "#4ade80"}, {"x": 427.6, "y": 1.78, "title": "$1 vs $1,000,000 Hotel Room!", "color": "#ff3c3c"}, {"x": 418.8, "y": 2.02, "title": "7 Days Stranded At Sea", "color": "#ff3c3c"}, {"x": 414.7, "y": 1.59, "title": "$1 vs $100,000,000 House!", "color": "#ff3c3c"}, {"x": 372.7, "y": 1.9, "title": "I Built Willy Wonka's Chocolate Factory!", "color": "#ff3c3c"}, {"x": 368.6, "y": 3.46, "title": "$100,000,000 Bathroom", "color": "#4ade80"}, {"x": 365.1, "y": 2.61, "title": "Ronaldo Teaches Me How To SIUU", "color": "#4ade80"}, {"x": 342.5, "y": 2.39, "title": "Holding Bigger And Bigger Dogs", "color": "#4ade80"}, {"x": 328.1, "y": 1.98, "title": "I Paid A Real Assassin To Try To Kill Me", "color": "#ff3c3c"}, {"x": 322.1, "y": 3.74, "title": "Sprinting with More and More Money", "color": "#4ade80"}, {"x": 296.6, "y": 1.54, "title": "I Survived 50 Hours In A Maximum Securit", "color": "#ff3c3c"}, {"x": 284.6, "y": 1.54, "title": "Would You Rather Have $100,000 OR This M", "color": "#ff3c3c"}, {"x": 279.0, "y": 1.87, "title": "I Adopted EVERY Dog In A Dog Shelter", "color": "#ff3c3c"}, {"x": 270.6, "y": 1.52, "title": "Extreme $100,000 Game of Tag!", "color": "#ff3c3c"}, {"x": 267.1, "y": 2.22, "title": "Hydraulic Press Vs Lamborghini", "color": "#ff3c3c"}, {"x": 263.3, "y": 2.23, "title": "Lamborghini Vs World's Largest Shredder", "color": "#ff3c3c"}, {"x": 260.5, "y": 4.07, "title": "I Built 100 Wells In Africa", "color": "#4ade80"}, {"x": 260.2, "y": 1.63, "title": "I Filled My Brother\u2019s House With Slime &", "color": "#ff3c3c"}, {"x": 255.5, "y": 2.34, "title": "I Survived 50 Hours In Antarctica", "color": "#ff3c3c"}, {"x": 246.1, "y": 2.05, "title": "Last To Take Hand Off Jet, Keeps It!", "color": "#ff3c3c"}, {"x": 239.5, "y": 1.48, "title": "Every YouTube Play Button I Have", "color": "#ff3c3c"}, {"x": 237.3, "y": 1.89, "title": "I Got Hunted By A Real Bounty Hunter", "color": "#ff3c3c"}, {"x": 234.3, "y": 1.39, "title": "I Searched 100 Dumpsters, Here's What I ", "color": "#ff3c3c"}, {"x": 226.4, "y": 2.41, "title": "I Spent 100 Hours Inside The Pyramids!", "color": "#4ade80"}, {"x": 210.5, "y": 1.98, "title": "I Broke Into A House", "color": "#ff3c3c"}, {"x": 196.5, "y": 2.09, "title": "I Spent 24 Hours Straight At Area 51", "color": "#ff3c3c"}, {"x": 196.0, "y": 2.39, "title": "2,000 People Fight For $5,000,000", "color": "#4ade80"}, {"x": 192.6, "y": 2.53, "title": "Protect $500,000 Keep It!", "color": "#4ade80"}, {"x": 188.5, "y": 1.86, "title": "Surviving 24 Hours Straight In A Desert", "color": "#ff3c3c"}, {"x": 171.7, "y": 2.73, "title": "7 Days Stranded In A Cave", "color": "#4ade80"}, {"x": 169.8, "y": 1.9, "title": "Last To Fall Wins $1,000,000 (Part 1)", "color": "#ff3c3c"}, {"x": 165.0, "y": 1.74, "title": "Survive 30 Days Trapped In The Sky, Win ", "color": "#ff3c3c"}, {"x": 163.0, "y": 1.98, "title": "Every Minute One Person Is Eliminated", "color": "#ff3c3c"}, {"x": 148.8, "y": 2.1, "title": "Survive 100 Days In Prison, Win $500,000", "color": "#ff3c3c"}, {"x": 148.5, "y": 1.56, "title": "Jet Engine vs Human for $10k", "color": "#ff3c3c"}, {"x": 136.9, "y": 1.42, "title": "100 Pilots Fight For A Private Jet", "color": "#ff3c3c"}, {"x": 111.1, "y": 2.57, "title": "Call Your Ex, Win $10,000", "color": "#4ade80"}, {"x": 107.2, "y": 2.37, "title": "$1 vs $25,000 VFX", "color": "#4ade80"}, {"x": 82.7, "y": 1.57, "title": "Every Step You Take, Win $1,000", "color": "#ff3c3c"}, {"x": 59.0, "y": 1.79, "title": "Pop The Balloons, Win $10,000", "color": "#ff3c3c"}, {"x": 54.1, "y": 4.17, "title": "I Built 10 Schools Around The World", "color": "#4ade80"}, {"x": 42.7, "y": 3.42, "title": "Trapped On An Island Until I Build A Boa", "color": "#4ade80"}, {"x": 39.8, "y": 3.24, "title": "5 Strangers Split $100,000", "color": "#4ade80"}, {"x": 35.1, "y": 3.83, "title": "MrBeast Lab Disaster!", "color": "#4ade80"}, {"x": 19.1, "y": 4.82, "title": "I Hid $1,000,000 In This Vault", "color": "#4ade80"}];
+
+// Views chart
+new Chart(document.getElementById('viewsChart'), {
+  type:'bar',
+  data:{ labels:titles, datasets:[{ label:'Views (M)', data:views, backgroundColor:colors, borderRadius:6 }] },
+  options:{ responsive:true, maintainAspectRatio:false, indexAxis:'y',
+    plugins:{ legend:{ display:false }, tooltip:{ callbacks:{ label: c => ' '+c.raw+'M views' } } },
+    scales:{ x:{ ticks:{ color:'#6b6b85', callback: v=>v+'M' }, grid:{ color:'rgba(42,42,58,0.5)' } },
+              y:{ ticks:{ color:'#6b6b85', font:{ size:10 } }, grid:{ color:'rgba(42,42,58,0.5)' } } }
+  }
+});
+
+// Engagement chart
+new Chart(document.getElementById('engChart'), {
+  type:'bar',
+  data:{ labels:titles.map((_,i)=>'V'+(i+1)),
+    datasets:[
+      { label:'Engagement %', data:engs, backgroundColor:colors, borderRadius:6 },
+      { label:'Channel Avg '+AVG+'%', data:titles.map(()=>AVG), type:'line',
+         borderColor:'#fbbf24', borderDash:[5,5], pointRadius:0, borderWidth:2 }
+    ]
+  },
+  options:{ responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{ labels:{ color:'#6b6b85', font:{ size:11 } } } },
+    scales:{ x:{ ticks:{ color:'#6b6b85' }, grid:{ color:'rgba(42,42,58,0.5)' } },
+              y:{ ticks:{ color:'#6b6b85', callback:v=>v+'%' }, grid:{ color:'rgba(42,42,58,0.5)' } } }
+  }
+});
+
+// Scatter chart
+new Chart(document.getElementById('scatterChart'), {
+  type:'scatter',
+  data:{ datasets:[{ label:'Videos', data:scatter.map(d=>{return{x:d.x,y:d.y}}) ,
+    backgroundColor:scatter.map(d=>d.color), pointRadius:7, pointHoverRadius:10 }] },
+  options:{ responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{ display:false },
+      tooltip:{ callbacks:{ label: (c) => {
+        const d = scatter[c.dataIndex];
+        return [d.title, d.x+'M views · '+d.y+'% engagement'];
+      } } }
+    },
+    scales:{ x:{ title:{ display:true, text:'Views (Millions)', color:'#6b6b85' },
+                  ticks:{ color:'#6b6b85', callback:v=>v+'M' }, grid:{ color:'rgba(42,42,58,0.5)' } },
+              y:{ title:{ display:true, text:'Engagement Rate %', color:'#6b6b85' },
+                  ticks:{ color:'#6b6b85', callback:v=>v+'%' }, grid:{ color:'rgba(42,42,58,0.5)' } } }
+  }
+});
+
+function showTab(name, btn) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

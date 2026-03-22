@@ -1,0 +1,471 @@
+{
+  "channel_overview": {
+    "channel_name": "MrBeast",
+    "total_subscribers": "472000000",
+    "total_views": 13139710684,
+    "total_videos": "955",
+    "videos_analysed": 50,
+    "total_impressions": 13139710684,
+    "total_clicks": 312033785,
+    "avg_ctr": 2.37,
+    "avg_ranking": 25.5,
+    "date_range": "2019-03-16 to 2026-03-21"
+  },
+  "top_keywords": {
+    "label": "Top Keywords (from video tags)",
+    "why_it_matters": "Video tags are the actual SEO keywords YouTube uses to categorise and rank content. High-frequency tags = proven keywords driving impressions on this channel.",
+    "data": []
+  },
+  "top_videos_by_clicks": {
+    "label": "Top 10 videos by clicks (likes + comments)",
+    "why_it_matters": "These titles/keywords drive the most audience action — equivalent to top GSC queries by clicks.",
+    "data": [
+      {
+        "title": "I Tipped A Pizza Delivery Driver A Car",
+        "clicks": 26807133,
+        "impressions": 691281318,
+        "ctr": 3.88,
+        "ranking_position": 2,
+        "published_date": "2023-10-12",
+        "tags": ""
+      },
+      {
+        "title": "The World's Fastest Cleaners",
+        "clicks": 26523446,
+        "impressions": 719168756,
+        "ctr": 3.69,
+        "ranking_position": 1,
+        "published_date": "2024-04-25",
+        "tags": ""
+      },
+      {
+        "title": "Spot The Fake Animal For $10,000",
+        "clicks": 17300941,
+        "impressions": 637806981,
+        "ctr": 2.71,
+        "ranking_position": 3,
+        "published_date": "2024-07-19",
+        "tags": ""
+      },
+      {
+        "title": "Do Pawnshops Scam You?",
+        "clicks": 16743036,
+        "impressions": 449754973,
+        "ctr": 3.72,
+        "ranking_position": 6,
+        "published_date": "2023-06-03",
+        "tags": ""
+      },
+      {
+        "title": "$100,000,000 Bathroom",
+        "clicks": 12768756,
+        "impressions": 368642696,
+        "ctr": 3.46,
+        "ranking_position": 11,
+        "published_date": "2023-10-17",
+        "tags": ""
+      },
+      {
+        "title": "Sprinting with More and More Money",
+        "clicks": 12052877,
+        "impressions": 322116700,
+        "ctr": 3.74,
+        "ranking_position": 15,
+        "published_date": "2024-05-30",
+        "tags": ""
+      },
+      {
+        "title": "I Built 100 Wells In Africa",
+        "clicks": 10589246,
+        "impressions": 260487471,
+        "ctr": 4.07,
+        "ranking_position": 22,
+        "published_date": "2023-11-04",
+        "tags": ""
+      },
+      {
+        "title": "Ronaldo Teaches Me How To SIUU",
+        "clicks": 9514030,
+        "impressions": 365096370,
+        "ctr": 2.61,
+        "ranking_position": 12,
+        "published_date": "2024-12-01",
+        "tags": ""
+      },
+      {
+        "title": "7 Days Stranded At Sea",
+        "clicks": 8446589,
+        "impressions": 418802553,
+        "ctr": 2.02,
+        "ranking_position": 8,
+        "published_date": "2023-08-05",
+        "tags": ""
+      },
+      {
+        "title": "Holding Bigger And Bigger Dogs",
+        "clicks": 8195910,
+        "impressions": 342460876,
+        "ctr": 2.39,
+        "ranking_position": 13,
+        "published_date": "2024-09-16",
+        "tags": ""
+      }
+    ]
+  },
+  "high_impressions_low_ctr": {
+    "label": "High impressions, low CTR (opportunity keywords)",
+    "why_it_matters": "These videos get many views (impressions) but low engagement (CTR). Title or content improvement could significantly boost performance — same as high-impression, low-CTR keywords in Google Search Console.",
+    "data": [
+      {
+        "title": "Reach the Money, Win $10,000",
+        "impressions": 513765482,
+        "ctr": 1.53,
+        "ranking_position": 4,
+        "tags": ""
+      },
+      {
+        "title": "$10,000 Every Day You Survive In A Grocery Store",
+        "impressions": 508237657,
+        "ctr": 1.49,
+        "ranking_position": 5,
+        "tags": ""
+      },
+      {
+        "title": "$1 vs $1,000,000 Hotel Room!",
+        "impressions": 427574955,
+        "ctr": 1.78,
+        "ranking_position": 7,
+        "tags": ""
+      },
+      {
+        "title": "7 Days Stranded At Sea",
+        "impressions": 418802553,
+        "ctr": 2.02,
+        "ranking_position": 8,
+        "tags": ""
+      },
+      {
+        "title": "$1 vs $100,000,000 House!",
+        "impressions": 414738111,
+        "ctr": 1.59,
+        "ranking_position": 9,
+        "tags": ""
+      },
+      {
+        "title": "I Built Willy Wonka's Chocolate Factory!",
+        "impressions": 372688559,
+        "ctr": 1.9,
+        "ranking_position": 10,
+        "tags": ""
+      },
+      {
+        "title": "I Paid A Real Assassin To Try To Kill Me",
+        "impressions": 328052235,
+        "ctr": 1.98,
+        "ranking_position": 14,
+        "tags": ""
+      },
+      {
+        "title": "I Survived 50 Hours In A Maximum Security Prison",
+        "impressions": 296618118,
+        "ctr": 1.54,
+        "ranking_position": 16,
+        "tags": ""
+      },
+      {
+        "title": "Would You Rather Have $100,000 OR This Mystery Key?",
+        "impressions": 284564547,
+        "ctr": 1.54,
+        "ranking_position": 17,
+        "tags": ""
+      },
+      {
+        "title": "I Adopted EVERY Dog In A Dog Shelter",
+        "impressions": 279031121,
+        "ctr": 1.87,
+        "ranking_position": 18,
+        "tags": ""
+      }
+    ]
+  },
+  "ranking_positions": {
+    "label": "Video ranking positions (by view count)",
+    "top_10_positions": [
+      {
+        "title": "The World's Fastest Cleaners",
+        "ranking_position": 1,
+        "impressions": 719168756,
+        "ctr": 3.69
+      },
+      {
+        "title": "I Tipped A Pizza Delivery Driver A Car",
+        "ranking_position": 2,
+        "impressions": 691281318,
+        "ctr": 3.88
+      },
+      {
+        "title": "Spot The Fake Animal For $10,000",
+        "ranking_position": 3,
+        "impressions": 637806981,
+        "ctr": 2.71
+      },
+      {
+        "title": "Reach the Money, Win $10,000",
+        "ranking_position": 4,
+        "impressions": 513765482,
+        "ctr": 1.53
+      },
+      {
+        "title": "$10,000 Every Day You Survive In A Grocery Store",
+        "ranking_position": 5,
+        "impressions": 508237657,
+        "ctr": 1.49
+      },
+      {
+        "title": "Do Pawnshops Scam You?",
+        "ranking_position": 6,
+        "impressions": 449754973,
+        "ctr": 3.72
+      },
+      {
+        "title": "$1 vs $1,000,000 Hotel Room!",
+        "ranking_position": 7,
+        "impressions": 427574955,
+        "ctr": 1.78
+      },
+      {
+        "title": "7 Days Stranded At Sea",
+        "ranking_position": 8,
+        "impressions": 418802553,
+        "ctr": 2.02
+      },
+      {
+        "title": "$1 vs $100,000,000 House!",
+        "ranking_position": 9,
+        "impressions": 414738111,
+        "ctr": 1.59
+      },
+      {
+        "title": "I Built Willy Wonka's Chocolate Factory!",
+        "ranking_position": 10,
+        "impressions": 372688559,
+        "ctr": 1.9
+      }
+    ],
+    "positions_11_20": [
+      {
+        "title": "$100,000,000 Bathroom",
+        "ranking_position": 11,
+        "impressions": 368642696,
+        "ctr": 3.46
+      },
+      {
+        "title": "Ronaldo Teaches Me How To SIUU",
+        "ranking_position": 12,
+        "impressions": 365096370,
+        "ctr": 2.61
+      },
+      {
+        "title": "Holding Bigger And Bigger Dogs",
+        "ranking_position": 13,
+        "impressions": 342460876,
+        "ctr": 2.39
+      },
+      {
+        "title": "I Paid A Real Assassin To Try To Kill Me",
+        "ranking_position": 14,
+        "impressions": 328052235,
+        "ctr": 1.98
+      },
+      {
+        "title": "Sprinting with More and More Money",
+        "ranking_position": 15,
+        "impressions": 322116700,
+        "ctr": 3.74
+      },
+      {
+        "title": "I Survived 50 Hours In A Maximum Security Prison",
+        "ranking_position": 16,
+        "impressions": 296618118,
+        "ctr": 1.54
+      },
+      {
+        "title": "Would You Rather Have $100,000 OR This Mystery Key?",
+        "ranking_position": 17,
+        "impressions": 284564547,
+        "ctr": 1.54
+      },
+      {
+        "title": "I Adopted EVERY Dog In A Dog Shelter",
+        "ranking_position": 18,
+        "impressions": 279031121,
+        "ctr": 1.87
+      },
+      {
+        "title": "Extreme $100,000 Game of Tag!",
+        "ranking_position": 19,
+        "impressions": 270631097,
+        "ctr": 1.52
+      },
+      {
+        "title": "Hydraulic Press Vs Lamborghini",
+        "ranking_position": 20,
+        "impressions": 267118588,
+        "ctr": 2.22
+      }
+    ],
+    "why_it_matters": "Ranking position shows which videos dominate the channel. Videos in positions 11-20 are near the top — small improvements could push them to top 10, increasing impressions significantly."
+  },
+  "hidden_gems": {
+    "label": "Hidden gems — high CTR, lower impressions",
+    "why_it_matters": "Great CTR but low impressions = strong content, weak keyword targeting. Improving title keywords could dramatically increase impressions.",
+    "data": [
+      {
+        "title": "I Hid $1,000,000 In This Vault",
+        "impressions": 19096073,
+        "ctr": 4.82,
+        "ranking_position": 50,
+        "tags": ""
+      },
+      {
+        "title": "I Built 10 Schools Around The World",
+        "impressions": 54105338,
+        "ctr": 4.17,
+        "ranking_position": 46,
+        "tags": ""
+      },
+      {
+        "title": "MrBeast Lab Disaster!",
+        "impressions": 35050969,
+        "ctr": 3.83,
+        "ranking_position": 49,
+        "tags": ""
+      },
+      {
+        "title": "Trapped On An Island Until I Build A Boat",
+        "impressions": 42711014,
+        "ctr": 3.42,
+        "ranking_position": 47,
+        "tags": ""
+      },
+      {
+        "title": "5 Strangers Split $100,000",
+        "impressions": 39768509,
+        "ctr": 3.24,
+        "ranking_position": 48,
+        "tags": ""
+      },
+      {
+        "title": "7 Days Stranded In A Cave",
+        "impressions": 171669579,
+        "ctr": 2.73,
+        "ranking_position": 35,
+        "tags": ""
+      },
+      {
+        "title": "Call Your Ex, Win $10,000",
+        "impressions": 111125626,
+        "ctr": 2.57,
+        "ranking_position": 42,
+        "tags": ""
+      },
+      {
+        "title": "Protect $500,000 Keep It!",
+        "impressions": 192611003,
+        "ctr": 2.53,
+        "ranking_position": 33,
+        "tags": ""
+      },
+      {
+        "title": "I Spent 100 Hours Inside The Pyramids!",
+        "impressions": 226363220,
+        "ctr": 2.41,
+        "ranking_position": 29,
+        "tags": ""
+      },
+      {
+        "title": "2,000 People Fight For $5,000,000",
+        "impressions": 195962656,
+        "ctr": 2.39,
+        "ranking_position": 32,
+        "tags": ""
+      }
+    ]
+  },
+  "recent_videos": {
+    "label": "10 most recent videos",
+    "why_it_matters": "Shows whether new content is gaining traction — like checking GSC for newly indexed pages.",
+    "data": [
+      {
+        "title": "Trapped On An Island Until I Build A Boat",
+        "impressions": 42711014,
+        "ctr": 3.42,
+        "ranking_position": 47,
+        "published_date": "2026-03-21"
+      },
+      {
+        "title": "I Hid $1,000,000 In This Vault",
+        "impressions": 19096073,
+        "ctr": 4.82,
+        "ranking_position": 50,
+        "published_date": "2026-03-20"
+      },
+      {
+        "title": "Pop The Balloons, Win $10,000",
+        "impressions": 58977599,
+        "ctr": 1.79,
+        "ranking_position": 45,
+        "published_date": "2026-03-17"
+      },
+      {
+        "title": "5 Strangers Split $100,000",
+        "impressions": 39768509,
+        "ctr": 3.24,
+        "ranking_position": 48,
+        "published_date": "2026-03-13"
+      },
+      {
+        "title": "I Built 10 Schools Around The World",
+        "impressions": 54105338,
+        "ctr": 4.17,
+        "ranking_position": 46,
+        "published_date": "2026-02-21"
+      },
+      {
+        "title": "Every Step You Take, Win $1,000",
+        "impressions": 82682058,
+        "ctr": 1.57,
+        "ranking_position": 44,
+        "published_date": "2026-02-18"
+      },
+      {
+        "title": "Survive 30 Days Trapped In The Sky, Win $250,000",
+        "impressions": 164977733,
+        "ctr": 1.74,
+        "ranking_position": 37,
+        "published_date": "2025-12-20"
+      },
+      {
+        "title": "100 Pilots Fight For A Private Jet",
+        "impressions": 136939241,
+        "ctr": 1.42,
+        "ranking_position": 41,
+        "published_date": "2025-12-06"
+      },
+      {
+        "title": "MrBeast Lab Disaster!",
+        "impressions": 35050969,
+        "ctr": 3.83,
+        "ranking_position": 49,
+        "published_date": "2025-11-03"
+      },
+      {
+        "title": "Call Your Ex, Win $10,000",
+        "impressions": 111125626,
+        "ctr": 2.57,
+        "ranking_position": 42,
+        "published_date": "2025-10-07"
+      }
+    ]
+  }
+}
