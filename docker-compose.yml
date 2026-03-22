@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+
+  # ── SEO Pipeline Service ──────────────────────────────────────
+  seo-pipeline:
+    build: .
+    container_name: seo-pipeline
+    ports:
+      - "8000:8000"       # n8n sends HTTP requests to this port
+    environment:
+      # Add your actual API keys here
+      - YOUTUBE_API_KEY=your_youtube_api_key_here
+      - GROQ_API_KEY=your_groq_api_key_here
+    volumes:
+      # Map output folder from host (Windows) to container
+      # Left = host machine folder
+      # Right = container folder
+      - ./output:/app/output
+    restart: unless-stopped
+    networks:
+      - seo-network
+
+  # ── n8n Automation Service ────────────────────────────────────
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: n8n
+    ports:
+      - "5678:5678"       # Access via browser at http://localhost:5678
+    environment:
+      - N8N_BASIC_AUTH_ACTIVE=false
+      - WEBHOOK_URL=http://localhost:5678
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./output:/files    # n8n can read output files from here
+    depends_on:
+      - seo-pipeline       # start after SEO pipeline service
+    networks:
+      - seo-network
+    restart: unless-stopped
+
+networks:
+  seo-network:
+    driver: bridge
+
+volumes:
+  n8n_data:
+    driver: local 
