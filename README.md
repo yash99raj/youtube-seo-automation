@@ -74,7 +74,7 @@ youtube-seo-automation/
 
 **1. Clone the repository:**
 ```bash
-git clone https://github.com/your_username/youtube-seo-automation.git
+git clone https://github.com/yash99raj/youtube-seo-automation.git
 cd youtube-seo-automation
 ```
 
